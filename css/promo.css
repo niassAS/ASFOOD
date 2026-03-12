@@ -1,0 +1,224 @@
+/* ============================================
+   promo.css — Section Promo du Jour
+   ============================================ */
+.promo-section {
+  padding: 90px 40px;
+  background: linear-gradient(135deg, #1a0800, #0d1a0d, #1a0800);
+  position: relative;
+  overflow: hidden;
+}
+
+.promo-section::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    45deg,
+    transparent, transparent 40px,
+    rgba(245,197,24,0.03) 40px, rgba(245,197,24,0.03) 80px
+  );
+}
+
+.promo-title { color: var(--jaune); }
+
+.promo-container {
+  max-width: 1000px;
+  margin: 0 auto;
+  background: linear-gradient(135deg, rgba(214,43,43,0.08), rgba(240,122,26,0.08));
+  border: 2px solid var(--orange);
+  border-radius: var(--radius-lg);
+  padding: 48px;
+  position: relative;
+  overflow: hidden;
+}
+
+.promo-container::before {
+  content: '🔥';
+  position: absolute;
+  top: -10px; right: 40px;
+  font-size: 80px;
+  opacity: 0.12;
+}
+
+.promo-badge-top {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--rouge);
+  color: white;
+  padding: 8px 20px;
+  border-radius: 30px;
+  font-weight: 700;
+  font-size: 0.88rem;
+  margin-bottom: 28px;
+  animation: pulse 2s infinite;
+}
+
+/* Countdown */
+.countdown {
+  display: flex;
+  gap: 14px;
+  margin-bottom: 32px;
+  flex-wrap: wrap;
+}
+
+.countdown-box {
+  text-align: center;
+  background: rgba(0,0,0,0.4);
+  border: 1px solid rgba(240,122,26,0.3);
+  border-radius: 12px;
+  padding: 12px 16px;
+  min-width: 68px;
+}
+
+.countdown-num {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 2.2rem;
+  color: var(--orange);
+  display: block;
+  line-height: 1;
+}
+
+.countdown-label {
+  font-size: 0.62rem;
+  text-transform: uppercase;
+  color: rgba(255,248,240,0.4);
+  letter-spacing: 1px;
+}
+
+/* Grille promo */
+.promo-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  align-items: center;
+}
+
+.promo-info h2 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 2.8rem;
+  line-height: 1.1;
+  color: var(--jaune);
+  margin-bottom: 14px;
+}
+
+.promo-desc {
+  color: rgba(255,248,240,0.72);
+  font-size: 0.97rem;
+  line-height: 1.7;
+  margin-bottom: 22px;
+}
+
+.promo-items-list {
+  list-style: none;
+  margin-bottom: 24px;
+}
+
+.promo-items-list li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 0;
+  border-bottom: 1px solid rgba(255,248,240,0.07);
+  font-size: 0.93rem;
+  color: rgba(255,248,240,0.78);
+}
+
+.promo-items-list li::before {
+  content: '✓';
+  width: 22px; height: 22px;
+  background: var(--vert);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.7rem;
+  color: white;
+  flex-shrink: 0;
+}
+
+.promo-price-block {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  margin-bottom: 28px;
+  flex-wrap: wrap;
+}
+
+.price-new {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 3.2rem;
+  color: var(--orange);
+  line-height: 1;
+}
+
+.price-old {
+  font-size: 1.4rem;
+  color: rgba(255,248,240,0.3);
+  text-decoration: line-through;
+}
+
+.price-save {
+  background: var(--vert);
+  color: white;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.btn-promo {
+  background: linear-gradient(135deg, var(--jaune), var(--orange));
+  color: var(--noir);
+  border: none;
+  padding: 18px 40px;
+  border-radius: var(--radius-xl);
+  font-family: 'Poppins', sans-serif;
+  font-weight: 900;
+  font-size: 1.05rem;
+  cursor: pointer;
+  transition: all var(--transition);
+  width: 100%;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+.btn-promo:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-promo);
+}
+
+/* Visuel animé */
+.promo-visual {
+  text-align: center;
+  position: relative;
+}
+
+.promo-emoji-stack {
+  font-size: 6rem;
+  display: block;
+  animation: float 3s ease-in-out infinite;
+  filter: drop-shadow(0 20px 40px rgba(240,122,26,0.3));
+}
+
+.promo-discount-badge {
+  position: absolute;
+  top: 0; right: 10%;
+  background: var(--rouge);
+  color: white;
+  width: 90px; height: 90px;
+  border-radius: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1rem;
+  border: 3px solid var(--jaune);
+  animation: pulse 2s infinite;
+}
+
+.promo-discount-badge strong {
+  font-size: 1.8rem;
+  line-height: 1;
+}

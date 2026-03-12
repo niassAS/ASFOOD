@@ -1,0 +1,49 @@
+/* ============================================
+   why.css — Section Pourquoi ASFOOD
+   ============================================ */
+.why-section {
+  padding: 80px 40px;
+  background: linear-gradient(180deg, rgba(214,43,43,0.05), transparent);
+}
+
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 28px;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.feature-card {
+  text-align: center;
+  padding: 38px 20px;
+  background: rgba(255,248,240,0.03);
+  border: 1px solid rgba(255,248,240,0.06);
+  border-radius: 20px;
+  transition: all var(--transition);
+}
+
+.feature-card:hover {
+  border-color: rgba(240,122,26,0.3);
+  transform: translateY(-5px);
+  background: rgba(240,122,26,0.05);
+}
+
+.feature-icon {
+  font-size: 2.8rem;
+  margin-bottom: 14px;
+  display: block;
+}
+
+.feature-title {
+  font-weight: 700;
+  font-size: 0.97rem;
+  margin-bottom: 8px;
+  color: var(--blanc);
+}
+
+.feature-desc {
+  font-size: 0.82rem;
+  color: rgba(255,248,240,0.38);
+  line-height: 1.6;
+}

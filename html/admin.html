@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ASFOOD — Admin</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Poppins:wght@300;400;600;700;900&display=swap"
+    rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <link rel="stylesheet" href="../css/admin.css">
+</head>
+
+<body>
+
+  <div class="login-screen" id="loginScreen">
+    <div class="login-box">
+      <div class="login-logo">ASFOOD</div>
+      <div class="login-sub">🔐 Espace Administrateur</div>
+      <input type="password" id="loginPass" placeholder="Mot de passe" autocomplete="current-password"
+        style="margin-top:8px;" />
+      <button class="login-btn" id="loginBtn" onclick="doLogin()">Accéder au panneau →</button>
+      <div class="login-error" id="loginError"></div>
+    </div>
+  </div>
+
+  <div class="admin-layout" id="adminLayout">
+    <aside class="sidebar">
+      <div class="kente"></div>
+      <div class="sidebar-logo">ASFOOD</div>
+      <div class="sidebar-tag">Administration</div>
+      <nav class="sidebar-menu">
+        <div class="nav-item active" onclick="showSection('dashboard',this)"><span class="nav-icon">📊</span> Dashboard
+        </div>
+        <div class="nav-item" onclick="showSection('statistiques',this)"><span class="nav-icon">📈</span> Statistiques
+        </div>
+        <div class="nav-item" onclick="showSection('commandes',this)">
+          <span class="nav-icon">📋</span> Commandes
+          <span id="pendingBadge"
+            style="margin-left:auto;background:var(--rouge);color:white;padding:2px 8px;border-radius:10px;font-size:.7rem;display:none;"></span>
+        </div>
+        <div class="nav-item" onclick="showSection('menu',this)"><span class="nav-icon">🍔</span> Menu</div>
+        <div class="nav-item" onclick="showSection('avis',this)"><span class="nav-icon">⭐</span> Avis Clients</div>
+        <div class="nav-item" onclick="showSection('promo',this)"><span class="nav-icon">🔥</span> Promo</div>
+      </nav>
+      <div class="sidebar-footer">
+        <button class="change-pwd-btn" onclick="openChangePwd()">🔑 Changer le mot de passe</button>
+        <button class="logout-btn" onclick="doLogout()">🚪 Déconnexion</button>
+      </div>
+    </aside>
+
+    <main class="main-content">
+
+      <!-- DASHBOARD -->
+      <section class="section active" id="sec-dashboard">
+        <div class="page-header">
+          <div>
+            <div class="page-title">Dashboard</div>
+            <div class="header-date" id="currentDate"></div>
+          </div>
+          <a href="../index.html" target="_blank" class="action-btn" style="text-decoration:none;">🌐 Voir le site →</a>
+        </div>
+        <div class="kpi-grid">
+          <div class="kpi-card c-rouge"><span class="kpi-icon">📋</span>
+            <div class="kpi-value" id="kpiTotal">0</div>
+            <div class="kpi-label">Commandes totales</div>
+          </div>
+          <div class="kpi-card c-orange"><span class="kpi-icon">⏳</span>
+            <div class="kpi-value" id="kpiPending">0</div>
+            <div class="kpi-label">En attente</div>
+          </div>
+          <div class="kpi-card c-vert"><span class="kpi-icon">✅</span>
+            <div class="kpi-value" id="kpiDone">0</div>
+            <div class="kpi-label">Livrées</div>
+          </div>
+          <div class="kpi-card c-jaune"><span class="kpi-icon">💰</span>
+            <div class="kpi-value" id="kpiRevenu">0</div>
+            <div class="kpi-label">Revenus (FCFA)</div>
+          </div>
+          <div class="kpi-card c-blue"><span class="kpi-icon">🛒</span>
+            <div class="kpi-value" id="kpiAvgCart">0</div>
+            <div class="kpi-label">Panier moyen</div>
+          </div>
+          <div class="kpi-card c-rouge"><span class="kpi-icon">⭐</span>
+            <div class="kpi-value" id="kpiAvgRating">—</div>
+            <div class="kpi-label">Note moyenne</div>
+          </div>
+        </div>
+        <div class="charts-grid">
+          <div class="chart-card">
+            <div class="chart-title">Commandes 7 derniers jours</div>
+            <div class="chart-sub">Évolution quotidienne</div>
+            <div class="chart-wrap"><canvas id="chartWeek"></canvas></div>
+          </div>
+          <div class="chart-card">
+            <div class="chart-title">Répartition par statut</div>
+            <div class="chart-sub">État des commandes</div>
+            <div class="chart-wrap"><canvas id="chartStatus"></canvas></div>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <div class="table-header">
+            <div class="table-title">Dernières commandes</div><span class="badge-count" id="dashCount">0</span>
+          </div>
+          <div id="dashOrders"></div>
+        </div>
+      </section>
+
+      <!-- STATISTIQUES -->
+      <section class="section" id="sec-statistiques">
+        <div class="page-header">
+          <div>
+            <div class="page-title">📊 Statistiques</div>
+            <div class="header-date" id="statsDateRange">7 derniers jours</div>
+          </div>
+          <div class="period-btns">
+            <button class="period-btn active" onclick="setPeriod('7j',this)">7 jours</button>
+            <button class="period-btn" onclick="setPeriod('30j',this)">30 jours</button>
+            <button class="period-btn" onclick="setPeriod('tout',this)">Tout</button>
+          </div>
+        </div>
+        <div class="kpi-grid" id="statsKpis"></div>
+        <div class="chart-card" style="margin-bottom:24px;">
+          <div
+            style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:6px;">
+            <div>
+              <div class="chart-title">📈 Évolution des ventes</div>
+              <div class="chart-sub" id="chartSub">Commandes sur la période</div>
+            </div>
+            <div style="display:flex;gap:8px;">
+              <button class="chart-toggle active" id="toggleBar" onclick="toggleSalesView('bar')">📊 Barres</button>
+              <button class="chart-toggle" id="toggleLine" onclick="toggleSalesView('line')">📈 Courbe</button>
+            </div>
+          </div>
+          <div style="height:260px;position:relative;">
+            <canvas id="salesChart"></canvas>
+            <div id="chartEmpty"
+              style="display:none;position:absolute;inset:0;align-items:center;justify-content:center;flex-direction:column;gap:8px;color:rgba(255,248,240,0.2);">
+              <div style="font-size:2.5rem;">📭</div>
+              <div style="font-size:.85rem;">Aucune commande sur la période</div>
+            </div>
+          </div>
+        </div>
+        <div class="charts-grid" style="margin-bottom:24px;">
+          <div class="chart-card">
+            <div class="chart-title">🍔 Top 5 Plats commandés</div>
+            <div class="chart-sub">Par quantité vendue</div>
+            <div id="topDishes" style="margin-top:12px;"></div>
+          </div>
+          <div class="chart-card">
+            <div class="chart-title">🥧 Répartition visuelle</div>
+            <div class="chart-sub">Part de chaque plat</div>
+            <div style="height:220px;"><canvas id="chartTopDishes"></canvas></div>
+          </div>
+        </div>
+        <div class="chart-card" style="margin-bottom:24px;">
+          <div class="chart-title">⭐ Statistiques des Avis Clients</div>
+          <div class="chart-sub">Analyse complète de la satisfaction</div>
+          <div id="reviewStats" style="margin-top:16px;"></div>
+        </div>
+      </section>
+
+      <!-- COMMANDES -->
+      <section class="section" id="sec-commandes">
+        <div class="page-header">
+          <div class="page-title">Toutes les Commandes</div>
+          <button class="danger-btn" onclick="clearOrders()">🗑 Vider tout</button>
+        </div>
+        <div class="filter-row">
+          <button class="filter-btn active" onclick="filterOrders('all',this)">Toutes</button>
+          <button class="filter-btn" onclick="filterOrders('attente',this)">⏳ Attente</button>
+          <button class="filter-btn" onclick="filterOrders('preparation',this)">🔥 Préparation</button>
+          <button class="filter-btn" onclick="filterOrders('livre',this)">✅ Livrées</button>
+          <button class="filter-btn" onclick="filterOrders('annule',this)">❌ Annulées</button>
+          <button class="export-btn" onclick="exportCSV()">⬇️ Exporter CSV</button>
+        </div>
+        <div class="table-wrap">
+          <div id="allOrdersTable"></div>
+        </div>
+      </section>
+
+      <!-- MENU -->
+      <section class="section" id="sec-menu">
+        <div class="page-header">
+          <div class="page-title">Gérer le Menu</div>
+          <button class="action-btn" onclick="openAddItem()">+ Ajouter un plat</button>
+        </div>
+        <div class="menu-editor-grid" id="menuEditorGrid"></div>
+      </section>
+
+      <!-- AVIS -->
+      <section class="section" id="sec-avis">
+        <div class="page-header">
+          <div class="page-title">Avis Clients</div>
+          <button class="danger-btn" onclick="clearReviews()">🗑 Tout supprimer</button>
+        </div>
+        <div class="kpi-grid" style="margin-bottom:24px;">
+          <div class="kpi-card c-jaune"><span class="kpi-icon">⭐</span>
+            <div class="kpi-value" id="revAvg">—</div>
+            <div class="kpi-label">Note moyenne</div>
+          </div>
+          <div class="kpi-card c-orange"><span class="kpi-icon">💬</span>
+            <div class="kpi-value" id="revTotal">0</div>
+            <div class="kpi-label">Total avis</div>
+          </div>
+          <div class="kpi-card c-vert"><span class="kpi-icon">😊</span>
+            <div class="kpi-value" id="revPositive">0</div>
+            <div class="kpi-label">Avis positifs (4-5★)</div>
+          </div>
+        </div>
+        <div class="reviews-admin-grid" id="reviewsAdminGrid"></div>
+      </section>
+
+      <!-- PROMO -->
+      <section class="section" id="sec-promo">
+        <div class="page-header">
+          <div class="page-title">Promo du Jour</div>
+        </div>
+        <div class="promo-editor">
+          <h3>🔥 Configurer la Promo</h3>
+          <div class="form-group">
+            <label>Titre</label>
+            <input type="text" id="promoTitle" value="MENU ROYAL AFRICAIN 🦁" />
+          </div>
+          <div class="form-group">
+            <label>Description</label>
+            <textarea id="promoDesc" rows="2">
+              Notre menu signature, une explosion de saveurs africaines.
+            </textarea>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;">
+            <div class="form-group">
+              <label>Prix promo (FCFA)</label>
+              <input type="number" id="promoPrice" value="6500" />
+            </div>
+            <div class="form-group">
+              <label>Prix original (FCFA)</label>
+              <input type="number" id="promoOriginal" value="9000" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Promo active ?</label>
+            <div style="display:flex;align-items:center;gap:12px;margin-top:4px;">
+              <div class="toggle on" id="promoToggle" onclick="togglePromo()"></div>
+              <span id="promoStatus" style="font-size:.88rem;color:var(--vert);font-weight:600;">✅ Active</span>
+            </div>
+          </div>
+          <button class="save-promo-btn" onclick="savePromo()">💾 Sauvegarder</button>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- MODAL PLAT -->
+  <div class="modal-overlay" id="itemModal">
+    <div class="modal-box">
+      <div class="modal-title" id="modalTitle">Ajouter un plat</div>
+      <div class="form-group"><label>Nom du plat</label><input type="text" id="itemName"
+          placeholder="Ex: Burger Royal" /></div>
+      <div class="form-group"><label>Catégorie</label>
+        <select id="itemCat">
+          <option value="burgers">🍔 Burgers</option>
+          <option value="pizzas">🍕 Pizzas</option>
+          <option value="tacos">🌮 Tacos</option>
+          <option value="frites">🍟 Frites</option>
+          <option value="boissons">🥤 Boissons</option>
+        </select>
+      </div>
+      <div class="form-group"><label>Prix (FCFA)</label><input type="number" id="itemPrice" placeholder="2500" min="0"
+          step="50" /></div>
+      <div class="form-group"><label>Emoji</label><input type="text" id="itemEmoji" placeholder="🍔" maxlength="2" />
+      </div>
+      <div class="modal-btns">
+        <button class="btn-cancel" onclick="closeModal()">Annuler</button>
+        <button class="btn-danger" id="modalDeleteBtn" onclick="deleteItem()" style="display:none;">🗑
+          Supprimer</button>
+        <button class="btn-primary" onclick="saveItem()">💾 Sauvegarder</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL CHANGEMENT MOT DE PASSE -->
+  <div class="modal-overlay" id="changePwdModal">
+    <div class="modal-box" style="max-width:400px;">
+      <div class="modal-title">🔑 Changer le mot de passe</div>
+      <div class="form-group">
+        <label>Mot de passe actuel</label>
+        <input type="password" id="pwdCurrent" placeholder="Mot de passe actuel" autocomplete="current-password" />
+      </div>
+      <div class="form-group">
+        <label>Nouveau mot de passe</label>
+        <input type="password" id="pwdNew" placeholder="Minimum 8 caractères" autocomplete="new-password" />
+      </div>
+      <div class="form-group">
+        <label>Confirmer le nouveau mot de passe</label>
+        <input type="password" id="pwdConfirm" placeholder="Répétez le nouveau mot de passe"
+          autocomplete="new-password" />
+      </div>
+      <div id="pwdError" style="color:var(--rouge);font-size:.82rem;margin-bottom:12px;display:none;"></div>
+      <div id="pwdSuccess" style="color:#4CAF50;font-size:.82rem;margin-bottom:12px;display:none;"></div>
+      <div class="modal-btns">
+        <button class="btn-cancel" onclick="closeChangePwd()">Annuler</button>
+        <button class="btn-primary" onclick="doChangePwd()">💾 Enregistrer</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="adminToast"></div>
+
+  <script src="../js/admin.js"></script>
+  
+</body>
+
+</html>

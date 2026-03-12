@@ -1,0 +1,58 @@
+/* ============================================
+   responsive.css — Media queries mobile
+   ============================================ */
+@media (max-width: 768px) {
+
+  /* Nav */
+  nav { padding: 12px 20px; }
+
+  .nav-links { display: none; }
+
+  .nav-links.open {
+    display: flex;
+    flex-direction: column;
+    position: absolute;
+    top: 100%; left: 0; right: 0;
+    background: rgba(17,17,17,0.98);
+    padding: 20px;
+    gap: 16px;
+    border-bottom: 2px solid var(--orange);
+  }
+
+  .hamburger { display: block; }
+
+  /* Hero */
+  .hero { padding: 110px 22px 70px; }
+  .hero-stats { gap: 18px; }
+
+  /* Promo */
+  .promo-section { padding: 60px 20px; }
+  .promo-grid { grid-template-columns: 1fr; }
+  .promo-container { padding: 28px 22px; }
+  .promo-visual { display: none; }
+  .countdown { gap: 8px; }
+  .countdown-box { min-width: 58px; padding: 10px 12px; }
+
+  /* Menu */
+  .menu-section { padding: 60px 20px; }
+
+  /* Why */
+  .why-section { padding: 60px 20px; }
+
+  /* Modal form */
+  .form-row { grid-template-columns: 1fr; }
+
+  /* Footer */
+  footer { padding: 40px 20px 24px; }
+  .footer-grid { grid-template-columns: 1fr; gap: 28px; }
+}
+
+@media (max-width: 480px) {
+  .hero h1 { font-size: 3rem; }
+  .section-title { font-size: 2.2rem; }
+  .promo-info h2 { font-size: 2rem; }
+  .price-new { font-size: 2.4rem; }
+  .hero-btns { flex-direction: column; }
+  .hero-btns .btn-primary,
+  .hero-btns .btn-outline { width: 100%; text-align: center; }
+}

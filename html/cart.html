@@ -1,0 +1,28 @@
+<div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+
+<div class="cart-sidebar" id="cartSidebar">
+  <div class="cart-header">
+    <h3>🛒 <span data-i18n="cart.title">Votre Panier</span></h3>
+    <button class="close-btn" onclick="toggleCart()">✕</button>
+  </div>
+
+  <div class="cart-items" id="cartItems">
+    <div class="cart-empty">
+      <span class="cart-empty-icon">🛒</span>
+      <p style="font-weight:600;margin-bottom:8px;" data-i18n="cart.empty">Panier vide</p>
+      <p style="font-size:0.82rem;" data-i18n="cart.empty.sub">Ajoutez des articles depuis le menu</p>
+    </div>
+  </div>
+
+  <div class="cart-footer" id="cartFooter" style="display:none;">
+    <div class="cart-totals">
+      <div class="total-row"><span data-i18n="cart.subtotal">Sous-total</span><span id="subtotal">0 FCFA</span></div>
+      <div class="total-row"><span data-i18n="cart.delivery">Livraison</span><span>500 FCFA</span></div>
+      <div class="total-row">
+        <span data-i18n="cart.total">Total</span>
+        <span class="price-total" id="totalPrice">500 FCFA</span>
+      </div>
+    </div>
+    <button class="checkout-btn" onclick="openOrderModal()" data-i18n="cart.btn.order">✅ Passer la commande →</button>
+  </div>
+</div>

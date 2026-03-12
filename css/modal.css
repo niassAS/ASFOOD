@@ -1,0 +1,152 @@
+/* ============================================
+   modal.css — Modal de commande
+   ============================================ */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.88);
+  z-index: 3000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  visibility: hidden;
+  transition: all var(--transition);
+  padding: 20px;
+  backdrop-filter: blur(8px);
+}
+
+.modal-overlay.open { opacity: 1; visibility: visible; }
+
+.modal {
+  background: var(--brun);
+  border: 2px solid var(--orange);
+  border-radius: var(--radius-lg);
+  padding: 38px;
+  max-width: 500px;
+  width: 100%;
+  position: relative;
+  animation: modalIn 0.4s ease;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+.modal h3 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.9rem;
+  color: var(--orange);
+  margin-bottom: 24px;
+  letter-spacing: 2px;
+}
+
+.modal-close-btn {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+}
+
+/* Formulaire */
+.form-group { margin-bottom: 18px; }
+
+.form-group label {
+  display: block;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: rgba(255,248,240,0.55);
+  margin-bottom: 7px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,248,240,0.15);
+  border-radius: var(--radius-sm);
+  padding: 13px 15px;
+  color: var(--blanc);
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.93rem;
+  transition: border-color var(--transition);
+  outline: none;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  border-color: var(--orange);
+  background: rgba(240,122,26,0.05);
+}
+
+.form-group select option { background: var(--brun); }
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+/* Bloc total */
+.modal-total-box {
+  background: rgba(240,122,26,0.08);
+  border: 1px solid rgba(240,122,26,0.2);
+  border-radius: var(--radius-md);
+  padding: 16px;
+  margin-bottom: 22px;
+}
+
+.modal-total-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.modal-total-price {
+  color: var(--orange);
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.4rem;
+}
+
+.btn-confirm {
+  width: 100%;
+  padding: 17px;
+  font-size: 1rem;
+}
+
+/* Écran de succès */
+.success-modal { text-align: center; padding: 20px; }
+
+.success-icon {
+  font-size: 5rem;
+  display: block;
+  margin-bottom: 18px;
+  animation: bounce 0.6s ease;
+}
+
+.success-modal h3 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 2rem;
+  letter-spacing: 2px;
+  color: var(--vert);
+  margin-bottom: 16px;
+}
+
+.success-modal p {
+  color: rgba(255,248,240,0.55);
+  margin: 10px 0;
+  font-size: 0.95rem;
+}
+
+.success-modal .eta {
+  margin-top: 20px;
+  font-size: 1.3rem;
+  color: var(--blanc);
+}
+
+.success-modal .eta span {
+  color: var(--orange);
+  font-weight: 700;
+}

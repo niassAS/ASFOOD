@@ -1,0 +1,18 @@
+<nav>
+  <div class="logo">AS<span>FOOD</span></div>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#promo" onclick="closeMenu()" data-i18n="nav.promo">🔥 Promo</a></li>
+    <li><a href="#menu"  onclick="closeMenu()" data-i18n="nav.menu">Menu</a></li>
+    <li><a href="#about" onclick="closeMenu()" data-i18n="nav.about">À propos</a></li>
+    <li><a href="#contact" onclick="closeMenu()" data-i18n="nav.contact">Contact</a></li>
+  </ul>
+  <div class="nav-right">
+    <!-- Sélecteur de langue -->
+    <div id="langSelectorWrap"></div>
+    <button class="cart-btn" onclick="toggleCart()">
+      🛒 <span data-i18n="cart.title">Panier</span>
+      <span class="cart-count" id="cartCount">0</span>
+    </button>
+    <button class="hamburger" id="hamburger" onclick="toggleMenu()">☰</button>
+  </div>
+</nav>

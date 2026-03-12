@@ -1,0 +1,27 @@
+/* ============================================
+   variables.css — Palette & tokens globaux
+   ============================================ */
+:root {
+  --rouge:   #D62B2B;
+  --orange:  #F07A1A;
+  --jaune:   #F5C518;
+  --vert:    #2A7A2A;
+  --noir:    #111111;
+  --blanc:   #FFF8F0;
+  --brun:    #1a0f0a;
+
+  --kente1:  #D62B2B;
+  --kente2:  #F5C518;
+  --kente3:  #2A7A2A;
+
+  --radius-sm:  10px;
+  --radius-md:  16px;
+  --radius-lg:  24px;
+  --radius-xl:  50px;
+
+  --shadow-card: 0 20px 50px rgba(214,43,43,0.15);
+  --shadow-btn:  0 15px 40px rgba(214,43,43,0.4);
+  --shadow-promo:0 20px 50px rgba(245,197,24,0.4);
+
+  --transition: 0.3s ease;
+}

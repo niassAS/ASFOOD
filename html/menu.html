@@ -1,0 +1,18 @@
+<section class="menu-section" id="menu">
+  <div class="section-header">
+    <div class="section-tag" data-i18n="menu.tag">🍽️ Notre Carte</div>
+    <h2 class="section-title" data-i18n="menu.title">NOTRE MENU</h2>
+    <p class="section-sub" data-i18n="menu.sub">Des produits frais, préparés avec passion chaque jour</p>
+  </div>
+
+  <div class="menu-tabs" id="menuTabs">
+    <button class="tab-btn active" onclick="filterMenu('all',this)" data-i18n="menu.all">🌍 Tout voir</button>
+    <button class="tab-btn" onclick="filterMenu('burgers',this)" data-i18n="menu.burgers">🍔 Burgers</button>
+    <button class="tab-btn" onclick="filterMenu('pizzas',this)" data-i18n="menu.pizzas">🍕 Pizzas</button>
+    <button class="tab-btn" onclick="filterMenu('tacos',this)" data-i18n="menu.tacos">🌮 Tacos</button>
+    <button class="tab-btn" onclick="filterMenu('frites',this)" data-i18n="menu.frites">🍟 Frites</button>
+    <button class="tab-btn" onclick="filterMenu('boissons',this)" data-i18n="menu.boissons">🥤 Boissons</button>
+  </div>
+
+  <div class="menu-grid" id="menuGrid"></div>
+</section>

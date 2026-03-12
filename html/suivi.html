@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ASFOOD — Suivi de Commande</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Poppins:wght@300;400;600;700;900&display=swap" rel="stylesheet"/>
+  <style>
+    :root{--rouge:#D62B2B;--orange:#F07A1A;--jaune:#F5C518;--vert:#2A7A2A;--noir:#111111;--blanc:#FFF8F0;--brun:#1a0f0a;}
+    *{margin:0;padding:0;box-sizing:border-box;}
+    body{font-family:'Poppins',sans-serif;background:var(--noir);color:var(--blanc);min-height:100vh;}
+    .kente{height:8px;background:repeating-linear-gradient(90deg,var(--rouge) 0,var(--rouge) 20px,var(--jaune) 20px,var(--jaune) 40px,var(--vert) 40px,var(--vert) 60px,var(--jaune) 60px,var(--jaune) 80px);}
+
+    nav{display:flex;align-items:center;justify-content:space-between;padding:16px 40px;background:rgba(17,17,17,0.95);backdrop-filter:blur(12px);border-bottom:3px solid var(--orange);}
+    .nav-logo{font-family:'Bebas Neue',sans-serif;font-size:2rem;letter-spacing:4px;background:linear-gradient(135deg,var(--orange),var(--jaune));-webkit-background-clip:text;-webkit-text-fill-color:transparent;text-decoration:none;}
+    .nav-logo span{-webkit-text-fill-color:var(--rouge);}
+
+    .page{max-width:680px;margin:0 auto;padding:48px 24px;}
+
+    /* HEADER */
+    .track-header{text-align:center;margin-bottom:48px;animation:fadeUp 0.5s ease;}
+    @keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+    .track-icon{font-size:4rem;display:block;margin-bottom:16px;animation:pulse 2s infinite;}
+    @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+    .track-title{font-family:'Bebas Neue',sans-serif;font-size:2.8rem;letter-spacing:2px;margin-bottom:8px;}
+    .track-id{color:var(--orange);font-size:1rem;font-weight:600;}
+    .track-subtitle{color:rgba(255,248,240,0.4);font-size:0.88rem;margin-top:6px;}
+
+    /* PROGRESS BAR */
+    .progress-wrap{
+      background:rgba(255,255,255,0.04);border:1px solid rgba(255,248,240,0.08);
+      border-radius:20px;padding:36px 32px;margin-bottom:28px;
+      animation:fadeUp 0.5s 0.1s ease both;
+    }
+
+    .steps-container{position:relative;padding:0 20px;}
+
+    .steps-line{
+      position:absolute;top:28px;left:40px;right:40px;height:4px;
+      background:rgba(255,255,255,0.08);border-radius:2px;
+    }
+
+    .steps-line-fill{
+      position:absolute;top:0;left:0;height:100%;
+      background:linear-gradient(90deg,var(--vert),var(--orange));
+      border-radius:2px;transition:width 1s ease;
+    }
+
+    .steps-row{display:flex;justify-content:space-between;position:relative;z-index:1;}
+
+    .step-item{display:flex;flex-direction:column;align-items:center;gap:12px;flex:1;}
+
+    .step-circle{
+      width:56px;height:56px;border-radius:50%;
+      display:flex;align-items:center;justify-content:center;
+      font-size:1.4rem;border:3px solid rgba(255,255,255,0.1);
+      background:rgba(255,255,255,0.04);
+      transition:all 0.6s ease;position:relative;
+    }
+
+    .step-circle.done{
+      background:var(--vert);border-color:var(--vert);
+      box-shadow:0 0 20px rgba(42,122,42,0.4);
+    }
+
+    .step-circle.active{
+      background:var(--orange);border-color:var(--orange);
+      box-shadow:0 0 25px rgba(240,122,26,0.5);
+      animation:glow 1.5s infinite;
+    }
+
+    @keyframes glow{0%,100%{box-shadow:0 0 20px rgba(240,122,26,0.4)}50%{box-shadow:0 0 40px rgba(240,122,26,0.8)}}
+
+    .step-label{font-size:0.72rem;font-weight:600;text-align:center;color:rgba(255,248,240,0.35);text-transform:uppercase;letter-spacing:0.5px;line-height:1.3;}
+    .step-item.done .step-label{color:var(--vert);}
+    .step-item.active .step-label{color:var(--orange);}
+
+    /* STATUS MESSAGE */
+    .status-message{
+      background:linear-gradient(135deg,rgba(240,122,26,0.1),rgba(214,43,43,0.08));
+      border:1px solid rgba(240,122,26,0.25);border-radius:16px;
+      padding:24px;margin-bottom:28px;text-align:center;
+      animation:fadeUp 0.5s 0.2s ease both;
+    }
+    .status-emoji{font-size:2.5rem;display:block;margin-bottom:10px;}
+    .status-text{font-size:1.1rem;font-weight:700;color:var(--blanc);margin-bottom:6px;}
+    .status-sub{font-size:0.85rem;color:rgba(255,248,240,0.45);line-height:1.6;}
+    .eta-badge{
+      display:inline-block;background:var(--rouge);color:white;
+      padding:6px 16px;border-radius:20px;font-weight:700;font-size:0.88rem;
+      margin-top:12px;
+    }
+
+    /* DÉTAILS COMMANDE */
+    .order-detail{
+      background:rgba(255,255,255,0.03);border:1px solid rgba(255,248,240,0.06);
+      border-radius:16px;padding:24px;margin-bottom:28px;
+      animation:fadeUp 0.5s 0.3s ease both;
+    }
+    .detail-title{font-weight:700;font-size:0.95rem;margin-bottom:16px;color:var(--orange);}
+    .detail-row{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid rgba(255,248,240,0.05);font-size:0.88rem;}
+    .detail-row:last-child{border:none;font-weight:700;font-size:1rem;padding-top:14px;}
+    .detail-label{color:rgba(255,248,240,0.4);}
+    .detail-value{color:var(--blanc);text-align:right;max-width:60%;}
+    .detail-total{color:var(--orange);font-family:'Bebas Neue',sans-serif;font-size:1.3rem;}
+
+    /* ACTIONS */
+    .actions{display:flex;gap:12px;flex-wrap:wrap;animation:fadeUp 0.5s 0.4s ease both;}
+    .btn-action{
+      flex:1;padding:14px;border-radius:14px;font-family:'Poppins',sans-serif;
+      font-weight:700;font-size:0.9rem;cursor:pointer;transition:all 0.3s;
+      text-align:center;text-decoration:none;text-transform:uppercase;letter-spacing:1px;
+      border:none;display:flex;align-items:center;justify-content:center;gap:8px;
+    }
+    .btn-order-again{background:linear-gradient(135deg,var(--rouge),var(--orange));color:white;}
+    .btn-order-again:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(214,43,43,0.4);}
+    .btn-profil{background:rgba(255,255,255,0.05);border:1px solid rgba(255,248,240,0.1)!important;color:rgba(255,248,240,0.6);}
+    .btn-profil:hover{border-color:var(--orange)!important;color:var(--orange);}
+
+    /* REFRESH */
+    .refresh-note{text-align:center;color:rgba(255,248,240,0.2);font-size:0.75rem;margin-top:20px;}
+    .refresh-dot{display:inline-block;width:6px;height:6px;background:var(--vert);border-radius:50%;animation:blink 1.5s infinite;margin-right:6px;vertical-align:middle;}
+    @keyframes blink{0%,100%{opacity:1}50%{opacity:0.2}}
+
+    /* NOT FOUND */
+    .not-found{text-align:center;padding:80px 20px;}
+    .not-found-icon{font-size:5rem;display:block;margin-bottom:20px;}
+
+    /* SEARCH BOX */
+    .search-box{
+      background:rgba(255,255,255,0.04);border:1px solid rgba(255,248,240,0.1);
+      border-radius:16px;padding:28px;text-align:center;
+    }
+    .search-box h3{font-family:'Bebas Neue',sans-serif;font-size:1.6rem;color:var(--orange);margin-bottom:16px;letter-spacing:2px;}
+    .search-box input{
+      width:100%;background:rgba(255,255,255,0.05);border:1px solid rgba(255,248,240,0.12);
+      border-radius:12px;padding:14px 16px;color:var(--blanc);font-family:'Poppins',sans-serif;
+      font-size:0.95rem;outline:none;margin-bottom:14px;transition:border-color 0.3s;text-align:center;letter-spacing:3px;
+    }
+    .search-box input:focus{border-color:var(--orange);}
+    .btn-search{width:100%;background:linear-gradient(135deg,var(--rouge),var(--orange));color:white;border:none;padding:14px;border-radius:12px;font-family:'Poppins',sans-serif;font-weight:700;font-size:0.95rem;cursor:pointer;transition:all 0.3s;text-transform:uppercase;letter-spacing:2px;}
+    .btn-search:hover{transform:translateY(-2px);}
+
+    @media(max-width:480px){
+      nav{padding:12px 16px;}
+      .page{padding:28px 16px;}
+      .progress-wrap{padding:28px 16px;}
+      .step-circle{width:44px;height:44px;font-size:1.1rem;}
+      .step-label{font-size:0.65rem;}
+      .steps-line{top:22px;}
+    }
+  </style>
+</head>
+<body>
+<div class="kente"></div>
+
+<nav>
+  <a class="nav-logo" href="../index.html">AS<span>FOOD</span></a>
+  <a href="profil.html" style="color:rgba(255,248,240,0.4);font-size:0.82rem;text-decoration:none;font-weight:600;transition:color 0.2s;" onmouseover="this.style.color='var(--orange)'" onmouseout="this.style.color='rgba(255,248,240,0.4)'">👤 Mon profil</a>
+</nav>
+
+<div class="page" id="pageContent">
+  <!-- Rendu dynamique par JS -->
+</div>
+
+<script>
+const STATUSES = [
+  { key:'attente',     emoji:'⏳', label:'Reçue',       sub:'Votre commande a bien été reçue.',           eta:'Préparation dans 5 min', lineWidth:'0%'   },
+  { key:'preparation', emoji:'🔥', label:'Préparation', sub:'Nos cuisiniers préparent votre commande.',   eta:'Livraison dans ~20 min',  lineWidth:'50%'  },
+  { key:'livraison',   emoji:'🛵', label:'En route',    sub:'Votre livreur est en chemin !',              eta:'Arrivée dans ~10 min',    lineWidth:'85%'  },
+  { key:'livre',       emoji:'🎉', label:'Livré',       sub:'Votre commande a été livrée. Bon appétit !', eta:'Merci pour votre confiance', lineWidth:'100%' },
+];
+
+const STEPS = [
+  { emoji:'📋', label:'Commande\nreçue' },
+  { emoji:'🔥', label:'En\npréparation' },
+  { emoji:'🛵', label:'En\nlivraison' },
+  { emoji:'✅', label:'Livré' },
+];
+
+function getStatusIndex(key) {
+  const map = { attente:0, preparation:1, livraison:2, livre:3 };
+  return map[key] ?? 0;
+}
+
+function renderTracking(order, orderId) {
+  const status = order.status || 'attente';
+  const si     = getStatusIndex(status);
+  const st     = STATUSES[si];
+
+  const stepsHTML = STEPS.map((s, i) => {
+    const cls = i < si ? 'done' : i === si ? 'active' : '';
+    return `
+      <div class="step-item ${cls}">
+        <div class="step-circle ${cls}">${i < si ? '✓' : s.emoji}</div>
+        <div class="step-label">${s.label.replace('\n','<br>')}</div>
+      </div>
+    `;
+  }).join('');
+
+  const detailRows = [
+    { label:'👤 Client',    value: order.client_nom    || '—' },
+    { label:'📞 Téléphone', value: order.client_tel    || '—' },
+    { label:'📍 Adresse',   value: order.client_adresse|| '—' },
+    { label:'🚗 Mode',      value: order.mode_commande || '—' },
+    { label:'💳 Paiement',  value: order.mode_paiement || '—' },
+  ].map(r => `
+    <div class="detail-row">
+      <span class="detail-label">${r.label}</span>
+      <span class="detail-value">${r.value}</span>
+    </div>
+  `).join('');
+
+  document.getElementById('pageContent').innerHTML = `
+    <div class="track-header">
+      <span class="track-icon">${st.emoji}</span>
+      <div class="track-title">Suivi de Commande</div>
+      <div class="track-id">Commande #${String(orderId).padStart(3,'0')}</div>
+      <div class="track-subtitle">${order.date_heure || ''}</div>
+    </div>
+
+    <div class="progress-wrap">
+      <div class="steps-container">
+        <div class="steps-line"><div class="steps-line-fill" style="width:${st.lineWidth}"></div></div>
+        <div class="steps-row">${stepsHTML}</div>
+      </div>
+    </div>
+
+    <div class="status-message">
+      <span class="status-emoji">${st.emoji}</span>
+      <div class="status-text">${st.label === 'Livré' ? '🎉 Commande livrée !' : `Statut : ${st.label}`}</div>
+      <div class="status-sub">${st.sub}</div>
+      <span class="eta-badge">⏱ ${st.eta}</span>
+    </div>
+
+    <div class="order-detail">
+      <div class="detail-title">📋 Détails de la commande</div>
+      ${detailRows}
+      <div style="background:rgba(255,255,255,0.04);border-radius:10px;padding:14px;margin:12px 0;">
+        <div style="font-size:0.78rem;color:rgba(255,248,240,0.4);margin-bottom:8px;text-transform:uppercase;letter-spacing:1px;">Articles</div>
+        <div style="font-size:0.88rem;color:rgba(255,248,240,0.7);line-height:1.8;">${(order.articles||'—').replace(/\n/g,'<br>')}</div>
+      </div>
+      <div class="detail-row">
+        <span class="detail-label">💰 Total</span>
+        <span class="detail-value detail-total">${order.total || '—'}</span>
+      </div>
+    </div>
+
+    <div class="actions">
+      <a class="btn-action btn-order-again" href="../index.html">🍔 Commander à nouveau</a>
+      <a class="btn-action btn-profil" href="profil.html" style="border:1px solid rgba(255,248,240,0.1)">👤 Mon profil</a>
+    </div>
+
+    <p class="refresh-note"><span class="refresh-dot"></span>Mise à jour automatique toutes les 30 secondes</p>
+  `;
+}
+
+function renderSearchBox() {
+  document.getElementById('pageContent').innerHTML = `
+    <div style="text-align:center;margin-bottom:36px;">
+      <span style="font-size:3rem;display:block;margin-bottom:16px;">📍</span>
+      <h2 style="font-family:'Bebas Neue',sans-serif;font-size:2.5rem;letter-spacing:2px;color:var(--orange);margin-bottom:8px;">Suivi de Commande</h2>
+      <p style="color:rgba(255,248,240,0.4);font-size:0.9rem;">Entrez votre numéro de commande</p>
+    </div>
+    <div class="search-box">
+      <h3>🔍 Trouver ma commande</h3>
+      <input type="text" id="searchId" placeholder="Ex: 007" maxlength="5"/>
+      <button class="btn-search" onclick="searchOrder()">Rechercher →</button>
+    </div>
+    <div style="text-align:center;margin-top:24px;">
+      <a href="profil.html" style="color:var(--orange);font-size:0.85rem;font-weight:600;text-decoration:none;">← Voir toutes mes commandes</a>
+    </div>
+  `;
+}
+
+function searchOrder() {
+  const input = document.getElementById('searchId').value.trim();
+  const orders = JSON.parse(localStorage.getItem('asfood_orders') || '[]');
+  const idx = parseInt(input) - 1;
+  if (isNaN(idx) || idx < 0 || idx >= orders.length) {
+    document.getElementById('searchId').style.borderColor = 'var(--rouge)';
+    return;
+  }
+  renderTracking(orders[idx], idx + 1);
+}
+
+/* ── INIT ── */
+function init() {
+  const params = new URLSearchParams(window.location.search);
+  const id     = params.get('id');
+
+  if (id !== null) {
+    const orders = JSON.parse(localStorage.getItem('asfood_orders') || '[]');
+    const idx    = parseInt(id);
+    const order  = orders[idx];
+    if (order) {
+      renderTracking(order, idx + 1);
+      // Refresh auto toutes les 30s
+      setInterval(() => {
+        const fresh = JSON.parse(localStorage.getItem('asfood_orders') || '[]');
+        if (fresh[idx]) renderTracking(fresh[idx], idx + 1);
+      }, 30000);
+    } else {
+      renderSearchBox();
+    }
+  } else {
+    renderSearchBox();
+  }
+}
+
+init();
+</script>
+</body>
+</html>

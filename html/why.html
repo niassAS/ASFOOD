@@ -1,0 +1,82 @@
+<section class="why-section" id="about">
+  <div class="section-header">
+    <div class="section-tag" data-i18n="why.tag">💎 Nos Engagements</div>
+    <h2 class="section-title" data-i18n="why.title">POURQUOI ASFOOD ?</h2>
+  </div>
+  <div class="features-grid">
+    <div class="feature-card">
+      <span class="feature-icon">🌿</span>
+      <div class="feature-title" data-i18n="why.fresh.title">100% Frais</div>
+      <div class="feature-desc" data-i18n="why.fresh.desc">Ingrédients locaux sourcés auprès de producteurs africains de confiance chaque matin.</div>
+    </div>
+    <div class="feature-card">
+      <span class="feature-icon">⚡</span>
+      <div class="feature-title" data-i18n="why.delivery.title">Livraison Express</div>
+      <div class="feature-desc" data-i18n="why.delivery.desc">Votre commande livrée en 20 minutes chrono. Nous respectons votre temps.</div>
+    </div>
+    <div class="feature-card">
+      <span class="feature-icon">🔥</span>
+      <div class="feature-title" data-i18n="why.spices.title">Épices Authentiques</div>
+      <div class="feature-desc" data-i18n="why.spices.desc">Des recettes uniques avec des épices africaines originales pour une saveur incomparable.</div>
+    </div>
+    <div class="feature-card">
+      <span class="feature-icon">💳</span>
+      <div class="feature-title" data-i18n="why.payment.title">Paiement Facile</div>
+      <div class="feature-desc" data-i18n="why.payment.desc">Espèces, Mobile Money (Orange, MTN, Wave), carte bancaire. Tous modes acceptés.</div>
+    </div>
+  </div>
+</section>
+
+<!-- AVIS CLIENTS -->
+<section class="reviews-section" id="avis">
+  <div class="section-header">
+    <div class="section-tag" data-i18n="reviews.tag">⭐ Témoignages</div>
+    <h2 class="section-title" data-i18n="reviews.title">AVIS CLIENTS</h2>
+    <p class="section-sub" data-i18n="reviews.sub">Ce que disent nos clients</p>
+  </div>
+
+  <div class="reviews-summary">
+    <div class="reviews-score">
+      <span class="score-num" id="avgScore">—</span>
+      <div class="score-stars" id="avgStars">☆☆☆☆☆</div>
+      <span class="score-count" id="reviewCount">0 avis</span>
+    </div>
+    <div class="score-bars" id="scoreBars"></div>
+  </div>
+
+  <div class="reviews-grid" id="reviewsGrid">
+    <div class="reviews-empty"><span>💬</span><p data-i18n="reviews.empty">Soyez le premier à laisser un avis !</p></div>
+  </div>
+
+  <div class="review-form-wrap">
+    <div class="review-form">
+      <h3 class="review-form-title" data-i18n="reviews.form.title">✍️ Laisser un avis</h3>
+      <div class="rform-row">
+        <div class="rform-group">
+          <label data-i18n="reviews.form.name">Votre prénom *</label>
+          <input type="text" id="reviewName" placeholder="Kofi" />
+        </div>
+        <div class="rform-group">
+          <label data-i18n="reviews.form.dish">Plat commandé</label>
+          <input type="text" id="reviewDish" data-i18n-placeholder="reviews.form.dish.placeholder" placeholder="Ex: Burger As' Classic" />
+        </div>
+      </div>
+      <div class="rform-group">
+        <label data-i18n="reviews.form.rating">Note *</label>
+        <div class="star-picker" id="starPicker">
+          <span class="star-pick" onclick="pickStar(1)">★</span>
+          <span class="star-pick" onclick="pickStar(2)">★</span>
+          <span class="star-pick" onclick="pickStar(3)">★</span>
+          <span class="star-pick" onclick="pickStar(4)">★</span>
+          <span class="star-pick" onclick="pickStar(5)">★</span>
+        </div>
+        <span class="star-label" id="starLabel" data-i18n="reviews.click">Cliquez pour noter</span>
+      </div>
+      <div class="rform-group">
+        <label data-i18n="reviews.form.comment">Commentaire *</label>
+        <textarea id="reviewText" rows="3" data-i18n-placeholder="reviews.form.placeholder" placeholder="Partagez votre expérience ASFOOD…"></textarea>
+      </div>
+      <button class="btn-submit-review" onclick="submitReview()" data-i18n="reviews.form.btn">📤 Publier mon avis</button>
+    </div>
+  </div>
+</section>
